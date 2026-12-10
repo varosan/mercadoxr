@@ -1,15 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="estilo.css">
-    <title>Mercado Central de Talca XR - Alvaro Garrido</title>
+    <title>Mercado Central de Talca XR</title>
+
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+
+
+
+    <script>
+        AFRAME.registerComponent('limites', {
+            schema: {
+            minX: { default: -10 },
+            maxX: { default: 10 },
+            minZ: { default: -10 },
+            maxZ: { default: 10 },
+            minY: { default: 0 },    // evita atravesar el suelo
+            maxY: { default: 50 }    // útil si usas vuelo
+            },
+
+            tick() {
+            const p = this.el.object3D.position;
+            const d = this.data;
+            p.x = THREE.MathUtils.clamp(p.x, d.minX, d.maxX);
+            p.y = THREE.MathUtils.clamp(p.y, d.minY, d.maxY);
+            p.z = THREE.MathUtils.clamp(p.z, d.minZ, d.maxZ);
+            }
+        });
+
+//colisiones
+
+AFRAME.registerComponent('colision', {
+    schema: {
+      solidos:  { default: '.solido' },
+      radio:    { default: 0.35 },   // grosor del jugador
+      alto:     { default: 1.8 },
+      altoOjos: { default: 1.6 }     // altura a la que está tu cámara
+    },
+
+    init() {
+      this.ultima = this.el.object3D.position.clone();
+      this.cajas = [];
+      this.jugador = new THREE.Box3();
+      this.centro = new THREE.Vector3();
+      this.tam = new THREE.Vector3(this.data.radio * 2, this.data.alto, this.data.radio * 2);
+
+      this.actualizar = this.actualizar.bind(this);
+      const escena = this.el.sceneEl;
+      escena.addEventListener('loaded', this.actualizar);
+      escena.addEventListener('model-loaded', this.actualizar);
+      escena.addEventListener('colision-actualizar', this.actualizar);
+    },
+
+    remove() {
+      const escena = this.el.sceneEl;
+      escena.removeEventListener('loaded', this.actualizar);
+      escena.removeEventListener('model-loaded', this.actualizar);
+      escena.removeEventListener('colision-actualizar', this.actualizar);
+    },
+
+    // Recalcula las cajas de los objetos sólidos
+    actualizar() {
+      this.cajas = [...document.querySelectorAll(this.data.solidos)]
+        .map(el => new THREE.Box3().setFromObject(el.object3D));
+    },
+
+    colisiona(x, y, z) {
+      const d = this.data;
+      this.centro.set(x, y - d.altoOjos + d.alto / 2, z);
+      this.jugador.setFromCenterAndSize(this.centro, this.tam);
+      return this.cajas.some(c => c.intersectsBox(this.jugador));
+    },
+
+    tick() {
+      const p = this.el.object3D.position;
+      const u = this.ultima;
+
+      if (this.colisiona(p.x, p.y, p.z)) {
+        if (!this.colisiona(u.x, p.y, p.z)) p.x = u.x;        // bloquea X, desliza en Z
+        else if (!this.colisiona(p.x, p.y, u.z)) p.z = u.z;   // bloquea Z, desliza en X
+        else { p.x = u.x; p.z = u.z; }
+      }
+      u.copy(p);
+    }
+  });
+
+
+
+
+        
+</script>
+
+
+
+    
+    
 </head>
 <body>
 
-    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clicable">
+    <a-scene>
       
         <!--declaro los objetos dentro del codigo-->
         <a-assets>
@@ -20,18 +111,26 @@
             <a-asset-item id="door" src="modelos/puerta.glb" ></a-asset-item>
             <a-asset-item id="door-up" src="modelos/puerta_arriba.glb" ></a-asset-item>
             <a-asset-item id="piso" src="modelos/piso.glb" ></a-asset-item>
+            <a-asset-item id="pileta" src="modelos/pileta.glb" ></a-asset-item>
+            <a-asset-item id="piletaB" src="modelos/pileta02.glb" ></a-asset-item>
+            <a-asset-item id="north" src="modelos/NORTE.glb" ></a-asset-item>
+
             <img src="fondo.jpg" id="cielo">
+
             <audio id="ave" src="audio/sonido_ave.mp3"></audio>
             <audio id="aveb" src="audio/ave2.mp3"></audio>
             <audio id="int" src="audio/mercado.mp3"></audio>
             <audio id="soundoor" src="audio/puerta.wav"></audio>
-        <!--<audio id="campana" src="audio/campana.mp3"></audio>-->
+            <audio id="fuente" src="audio/pergola02.mp3"></audio>
+            <audio id="fuenteB" src="audio/pergola03.mp3"></audio>
+            <audio id="ambiente" src="audio/sonido_exterior.mp3"></audio>
+            <audio id="sonido_galpon" src="audio/gente.mp3"></audio>
         </a-assets>
 
 
-        <a-sky src="#cielo"></a-sky>
+        
 
-        <!--hago aparecer los modelos-->
+        <!--<a-sky src="#cielo"></a-sky>-->
 
         <a-entity 
             gltf-model="#tree-a" 
@@ -63,7 +162,7 @@
 
         <a-entity 
             gltf-model="#tree-b" 
-            position="19.5 -0.5 -5"
+            position="19.5 0 -5"
             sound="src: #aveb; 
             autoplay: true; 
             loop: true; 
@@ -77,28 +176,47 @@
         <a-entity 
             gltf-model="#tree-b"
             scale="1.5 1.5 1.5" 
-            position="20 -0.5 -5"
+            position="20 0 -5"
             rotation="0 -45 0">
         </a-entity>
 
-
-
         <a-entity 
             gltf-model="#mercado" 
-            position="0 0 -35">
+            position="0 0 -35"
+            
+            >
         </a-entity>
+
+<!-- entrada norte
+        <a-entity 
+            gltf-model="#north" 
+            position="0 0 -27"
+            material="color: red; 
+            opacity: 0.3; 
+            transparent: true"
+            >
+        </a-entity>        
+-->
+
 
         <a-entity 
             gltf-model="#interior" 
             position="0 0 -35"
             scale="1 1 1"
-            sound="src: #int; autoplay: true; loop: true; positional: true; refDistance: 1; 
+            sound="src: #sonido_galpon; 
+            autoplay: true; 
+            loop: true; 
+            rolloffFactor: 1;
+            positional: true; 
+            refDistance: 10; 
             maxDistance: 30;
+            volume: 0.5;
             distanceModel: linear">
         </a-entity>
 
         <a-entity
-            gltf-model="#door" 
+            gltf-model="#door"
+            material="side: double" 
             position="-1 0.2 -6"
             class="clickable"
             sound="src: #soundoor; on: click; poolSize: 3"
@@ -108,6 +226,15 @@
         <a-entity
             gltf-model="#door" 
             position="0 0.2 -6"
+            sound="src: #ambiente; 
+            loop: true;
+            volume: 0.8;
+            autoplay: true; 
+            positional: true; 
+            refDistance: 3; 
+            rolloffFactor: 1;
+            maxDistance: 12;
+            distanceModel: linear"
             >
         </a-entity>
 
@@ -120,11 +247,10 @@
             gltf-model="#door-up" 
             position="1 0.2 -6"
             rotation="0 180 0"
-            class="clickable"
-            sound="src: #soundoor; on: click; poolSize: 3"
-            animation="property: rotation; to: 0 90 0; dur: 5000; easing: easeOutQuad; startEvents: click">
+            >
         </a-entity>
 
+        
         <a-entity
             gltf-model="#piso"
             position="0 0 -35"
@@ -132,20 +258,305 @@
             
         </a-entity>
 
-
-
-        
-        
-        <a-entity camera="fav:60" look-controls wasd-controls position="0 1 0">
-        <a-cursor color="yellow"></a-cursor>
+        <a-entity
+            gltf-model="#pileta"
+            position="0 0.5 -35"
+            rotation="0 0 0"
+            scale="2 2 2"
+            sound="src: #fuente; 
+            loop: true;
+            volume: 0.4;
+            autoplay: true; 
+            positional: true; 
+            refDistance: 3; 
+            rolloffFactor: 1;
+            maxDistance: 12;
+            distanceModel: linear">
+            
         </a-entity>
 
+         <a-entity
+            gltf-model="#piletaB"
+            position="0 0.5 -35"
+            rotation="0 0 0"
+            scale="2 2 2"
+            sound="src: #fuenteB; 
+            loop: true;
+            volume: 0.1;
+            autoplay: true; 
+            positional: true; 
+            refDistance: 3; 
+            rolloffFactor: 1;
+            maxDistance: 12;
+            distanceModel: linear">
+            
+        </a-entity>
+
+<!--las hitbox-->
+
+<!--pileta-->
+        <a-box 
+        class="solido" 
+        position="0 0.5 -35" 
+        width="7.5" 
+        height="2" 
+        depth="7.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente derecha-->
+        <a-box 
+        class="solido" 
+        position="14 0.5 -6" 
+        width="25" 
+        height="1" 
+        depth="0.5"
+         material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente izquierda-->
+        <a-box 
+        class="solido" 
+        position="-14 0.5 -6" 
+        width="25" 
+        height="1" 
+        depth="0.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente izquierda atras-->
+        <a-box 
+        class="solido" 
+        position="-14 0.5 -12.5" 
+        width="20" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente derecha atras-->
+        <a-box 
+        class="solido" 
+        position="14 0.5 -12.5" 
+        width="20" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+         
+        <!--lateral izquierdo-->
+        <a-box 
+        class="solido" 
+        position="-28.5 0.5 -38" 
+        width="0.5"     
+        height="1" 
+        depth="63"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--arbol izquierda-->
+        <a-box 
+        class="solido" 
+        position="-30 0.5 -5" 
+        rotation="0 0 0"
+        width="1"  
+        height="1" 
+        depth="1"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--arbol derecho-->
+        <a-box 
+        class="solido" 
+        position="19.5 0.5 -4.5" 
+        rotation="0 0 0"
+        width="1"  
+        height="1" 
+        depth="1"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--chevere-->
+        <a-box 
+        class="solido" 
+        position="-27 0.5 -7" 
+        rotation="0 0 0"
+        width="2.5"  
+        height="1" 
+        depth="1"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <a-box 
+        class="solido" 
+        position="27 0.5 -7" 
+        rotation="0 0 0"
+        width="2.5"  
+        height="1" 
+        depth="1"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--lateral derecho-->
+        <a-box 
+        class="solido" 
+        position="29 0.5 -38" 
+        width="0.5" 
+        height="1" 
+        depth="63"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente sur galpon izq -->
+        <a-box 
+        class="solido" 
+        position="-8 0.5 -16.2" 
+        width="13.5" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--frente norte galpon izq -->
+        <a-box 
+        class="solido" 
+        position="-8 0.5 -50" 
+        width="13.5" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+         <!--frente sur galpon der-->
+        <a-box 
+        class="solido" 
+        position="7.5 0.5 -16.2" 
+        width="13.5" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+         <!--frente norte galpon der-->
+        <a-box 
+        class="solido" 
+        position="7.5 0.5 -50" 
+        width="13.5" 
+        height="1" 
+        depth="0.3"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--lateral izquierdo galpon interior norte-->
+        <a-box
+        class="solido"
+        position="-15 0.5 -42.5" 
+        width="0.5" 
+        height="1" 
+        depth="15.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+         <!--lateral izquierdo galpon interior sur-->
+        <a-box
+        class="solido" 
+        position="-15 0.5 -24" 
+        width="0.5" 
+        height="1" 
+        depth="15.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--lateral derecho galpon interior  norte-->
+        <a-box
+        class="solido" 
+        position="14 0.5 -42.5" 
+        width="0.5" 
+        height="1" 
+        depth="15.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+         <!--lateral der galpon interior sur-->
+        <a-box
+        class="solido" 
+        position="14 0.5 -24" 
+        width="0.5" 
+        height="1" 
+        depth="15.5"
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+
+        <!--1 norte-->
+        <a-box 
+        class="solido" 
+        position="0 0.5 -70" 
+        width="57" 
+        height="1" 
+        depth="0.5"
+         material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+        </a-box>
+        
+
+        <a-entity 
+            camera="fov:85" 
+            position="0 1.6 0" 
+            look-controls
+            wasd-controls
+            limites="minX: -35; maxX: 35; minZ: -75; maxZ:0; minY: 1.6; maxY: 1.6"
+            colision>
+            <a-cursor color="yellow" raycaster="objects: .clickable; far: 5"></a-cursor>
+            
+        </a-entity>
+            
+
+         <!--
         <a-light type="ambient" color="#ffffff" intensity="3"></a-light>
         <a-light type="directional" color="#ffffff" intensity="1.5" position="1 4 2"></a-light>
-        
+        -->
     </a-scene>
-    
-
+     
+ 
 
 
 </body>
