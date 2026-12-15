@@ -86,16 +86,9 @@ AFRAME.registerComponent('colision', {
       u.copy(p);
     }
   });
-
-
-
-
         
 </script>
-
-
-
-    
+   
     
 </head>
 <body>
@@ -113,7 +106,6 @@ AFRAME.registerComponent('colision', {
             <a-asset-item id="piso" src="modelos/piso.glb" ></a-asset-item>
             <a-asset-item id="pileta" src="modelos/pileta.glb" ></a-asset-item>
             <a-asset-item id="piletaB" src="modelos/pileta02.glb" ></a-asset-item>
-            <a-asset-item id="north" src="modelos/NORTE.glb" ></a-asset-item>
 
             <img src="fondo.jpg" id="cielo">
 
@@ -292,19 +284,43 @@ AFRAME.registerComponent('colision', {
             
         </a-entity>
 
-<!--las hitbox-->
 
-<!--pileta-->
+<!--las hitbox
+        material="color: red; 
+        opacity: 0.3; 
+        transparent: true">
+
+-->
+
+        <!--pileta-->
         <a-box 
         class="solido" 
         position="0 0.5 -35" 
         width="7.5" 
         height="2" 
         depth="7.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
+
+        <!--tiendas esquinas 1 note-->
+        <a-box 
+        class="solido" 
+        position="-23.5 0.5 -65" 
+        width="9" 
+        height="8" 
+        depth="9"
+        visible="false">
+        </a-box>
+
+        <a-box 
+        class="solido" 
+        position="23.5 0.5 -65" 
+        width="10" 
+        height="8" 
+        depth="9"
+        visible="false">
+        </a-box>
+        
 
         <!--frente derecha-->
         <a-box 
@@ -313,9 +329,7 @@ AFRAME.registerComponent('colision', {
         width="25" 
         height="1" 
         depth="0.5"
-         material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--frente izquierda-->
@@ -325,9 +339,7 @@ AFRAME.registerComponent('colision', {
         width="25" 
         height="1" 
         depth="0.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--frente izquierda atras-->
@@ -337,9 +349,83 @@ AFRAME.registerComponent('colision', {
         width="20" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
+        </a-box>
+
+        <!--4 y 5 ote entradas-->
+        <a-box 
+        class="solido" 
+        position="-25 0.5 -29" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+
+        <a-box 
+        class="solido" 
+        position="-25 0.5 -37.5" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+
+        <a-box 
+        class="solido" 
+        position="-25 0.5 -54.5" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+
+
+        <a-box 
+        class="solido" 
+        position="26 0.5 -29" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+ 
+        <a-box 
+        class="solido" 
+        position="26 0.5 -37.5" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+
+        <a-box 
+        class="solido" 
+        position="25 0.5 -54.5" 
+        width="6" 
+        height="1" 
+        depth="0.3"
+        visible="false">
+        </a-box>
+
+        <!--entrada izquierda-->
+        <a-box 
+        class="solido" 
+        position="-4 0.5 -9" 
+        width="1" 
+        height="1" 
+        depth="6"
+        visible="false">
+        </a-box>
+
+        <!--entrada derecha-->
+        <a-box 
+        class="solido" 
+        position="4 0.5 -9" 
+        width="1" 
+        height="1" 
+        depth="6"
+        visible="false">
         </a-box>
 
         <!--frente derecha atras-->
@@ -349,9 +435,7 @@ AFRAME.registerComponent('colision', {
         width="20" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
          
         <!--lateral izquierdo-->
@@ -361,9 +445,7 @@ AFRAME.registerComponent('colision', {
         width="0.5"     
         height="1" 
         depth="63"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--arbol izquierda-->
@@ -374,9 +456,7 @@ AFRAME.registerComponent('colision', {
         width="1"  
         height="1" 
         depth="1"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--arbol derecho-->
@@ -387,9 +467,7 @@ AFRAME.registerComponent('colision', {
         width="1"  
         height="1" 
         depth="1"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--chevere-->
@@ -400,11 +478,9 @@ AFRAME.registerComponent('colision', {
         width="2.5"  
         height="1" 
         depth="1"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
-
+ 
         <a-box 
         class="solido" 
         position="27 0.5 -7" 
@@ -412,21 +488,17 @@ AFRAME.registerComponent('colision', {
         width="2.5"  
         height="1" 
         depth="1"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--lateral derecho-->
         <a-box 
         class="solido" 
-        position="29 0.5 -38" 
+        position="28.5 0.5 -38" 
         width="0.5" 
         height="1" 
         depth="63"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--frente sur galpon izq -->
@@ -436,9 +508,7 @@ AFRAME.registerComponent('colision', {
         width="13.5" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--frente norte galpon izq -->
@@ -448,9 +518,7 @@ AFRAME.registerComponent('colision', {
         width="13.5" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
          <!--frente sur galpon der-->
@@ -460,9 +528,7 @@ AFRAME.registerComponent('colision', {
         width="13.5" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
          <!--frente norte galpon der-->
@@ -472,9 +538,7 @@ AFRAME.registerComponent('colision', {
         width="13.5" 
         height="1" 
         depth="0.3"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+       visible="false">
         </a-box>
 
         <!--lateral izquierdo galpon interior norte-->
@@ -484,9 +548,7 @@ AFRAME.registerComponent('colision', {
         width="0.5" 
         height="1" 
         depth="15.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
          <!--lateral izquierdo galpon interior sur-->
@@ -496,9 +558,7 @@ AFRAME.registerComponent('colision', {
         width="0.5" 
         height="1" 
         depth="15.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
         <!--lateral derecho galpon interior  norte-->
@@ -508,9 +568,7 @@ AFRAME.registerComponent('colision', {
         width="0.5" 
         height="1" 
         depth="15.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
 
          <!--lateral der galpon interior sur-->
@@ -520,21 +578,57 @@ AFRAME.registerComponent('colision', {
         width="0.5" 
         height="1" 
         depth="15.5"
-        material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
+        </a-box>
+
+        <!--lateral 4 ote interior sur-->
+        <a-box
+        class="solido" 
+        position="-22 0.5 -21" 
+        width="0.5" 
+        height="1" 
+        depth="16"
+        visible="false">
+        </a-box>
+
+        <!--lateral 4 ote interior norte-->
+        <a-box
+        class="solido" 
+        position="-22 0.5 -46" 
+        width="0.5" 
+        height="1" 
+        depth="17"
+        visible="false">
+        </a-box>
+
+        <!--lateral 5 ote interior norte-->
+        <a-box
+        class="solido" 
+        position="22.5 0.5 -46" 
+        width="0.5" 
+        height="1" 
+        depth="17"
+        visible="false">
+        </a-box>
+
+        <!--lateral 5 ote interior sur-->
+        <a-box
+        class="solido" 
+        position="22.5 0.5 -21" 
+        width="0.5" 
+        height="1" 
+        depth="16"
+        visible="false">
         </a-box>
 
         <!--1 norte-->
         <a-box 
         class="solido" 
-        position="0 0.5 -70" 
+        position="0 0.5 -69.5" 
         width="57" 
         height="1" 
         depth="0.5"
-         material="color: red; 
-        opacity: 0.3; 
-        transparent: true">
+        visible="false">
         </a-box>
         
 
