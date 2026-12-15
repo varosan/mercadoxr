@@ -10,10 +10,9 @@ Recorrido virtual donde el usuario navega por el exterior e interior para
 
 ## 2 · Cómo se usa
 
-- Enlace a repositorio https://github.com/varosan/mercadoxr
 - Enlace a la escena: https://varosan.github.io/mercadoxr/
 - Dispositivo pensado: computador, teclas flechas (wasd) y mouse
-- Al entrar: el usuario ve el frontis principal ubicado en la calle 1 sur en la ciudad de Talca, específicamente entre las calles 4 y 5 oriente.
+- Una persona entra a mi escena, se mueve y siente interés por la escena».
 
 ## 3 · Cómo está hecha
 
@@ -24,23 +23,30 @@ Recorrido virtual donde el usuario navega por el exterior e interior para
   - **modelos/arbol2.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
   - **modelos/interior.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
   - **modelos/mercado.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
+  - **modelos/pileta.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
   - **modelos/piso.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
   - **modelos/puerta_arriba.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
   - **modelos/puerta.glb**: modelo 3D. Origen: Alvaro Garrido Moraga - Diseño 3D
 
   - **audio/ave2.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
-  - **audio/mercado.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
-  - **audio/puerta.wav**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
+  - **audio/gente.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
+  - **audio/pergola.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
+  - **audio/pergola02.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
   - **audio/sonido_ave.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
+  - **audio/sonido_exterior.mp3**: sonido de un objeto. Origen: freesound.org. Licencia: CC0
 
 ## 4 · Decisiones
 
 - Qué decidí y por qué: 
-- Cambio realizado desde la solemne 1: en un principio se habia decidido solo por el edificio exterior, pero se agregó el recorrido del galpón interior para mejorar la experiencia y sea más inmersiva.
+  Sonido interior, las personas al ingresar al mercado podran escuchar apenas ingresen por el portal principal ruido de personas y el agua de la pileta central.
+
+- Cambio realizado desde la solemne 1: 
+  en un principio se habia decidido solo por el edificio exterior, pero se agregó el recorrido del galpón interior para mejorar la experiencia y sea más inmersiva agregando los sonidos mencionados. Ademas es un elemento importante del mercado la pileta central.
 
 ## 5 · Testing
 
 Video del recorrido: https://youtu.be/TEQ_omPgpNU
+Video 2 del recorrido con comentarios: https://youtu.be/RtaEPQ1w3FQ 
 
 
 ### Abrir el enlace en ventana privada
@@ -48,7 +54,7 @@ Video del recorrido: https://youtu.be/TEQ_omPgpNU
 
 ### Dispositivo elegido
 - Resultado: proyecto abre sin problemas, se reproducen los sonidos y funcionan las teclas WASD (y las flechas)
-- Ajuste que hice: Bajar altura de cámara
+- Ajuste que hice: Bajar altura de cámara.
 
 ### Interacciones, una por una
 - Resultado: Clic en puerta para abrir funciona sin problemas, a veces demora en cargar 
@@ -69,18 +75,28 @@ Video del recorrido: https://youtu.be/TEQ_omPgpNU
 ## 6 · Uso de IA
 
 - Qué le pedí a la IA: ir recordando cómo usar <a-frame>, se solicitó ayuda para incorporar luces, objetos y audio.
+
 - Qué hice yo y qué cambié de lo que me entregó: comparar con el contenido de la asignatura para crear código más sencillo, javascript,atributos o clases que no iba a utilizar ya que la IA por defecto agrega detalles para que quede perfecto, como un usuario experimentado.
 
 ## 7 · Pendientes para el examen
 
-- Lo que falta en el proyecto:
+MVP: Que se mostrará el 16 de Diciembre: la escena del mercado y su recorrido completo alrededor. Limites y colisiones con objetos. Texturas y colores en los modelos 3D. Audio interior de pileta, mercado, exterior y arboles. Sonido al ejecutar o dar clic en la puerta.
 
-- limites y colisiones
-- texturas
-- animaciones
-- audio interior y exterior
-- pileta central (pérgola)
-- distribucion de algunos locales
-- arcos interiores (vigas)
-- mejorar modelado de árboles
-- interacciones con más puertas u objetos
+
+## 8 Guión
+
+1. La persona aparece frente al mercado.
+2. mira alrededor y al dar clic con el mouse, automáticamente se abre la puerta de entrada que es el único lugar para entrar. 
+3. Al ingresar llega a la estructura interior en la cual existe una puerta central que lleva al galpon y al centro se encuentra la pileta o pergola central. 
+4. El usuario escucha sonidos ambientales
+5. El usuario escucha ruido de la pileta central
+6. El usuario continua el recorrido dando vueltas por la estructura
+7. Vuelve a salir y recorre el exterior.
+
+
+## 9 Hoja de Ruta
+
+1. Que hace mi escena: muestra un prototipo con un modelado básico de un edificio patrimonial cerrado a las personas y que usando las nuevas tecnologias se puede volver a experimentar y recordar de una manera nueva lo que fue el mercado central de Talca
+2. Que mejorar: Incorporar locales en toda la cuadra y en el interior, esto trae más sonidos y experiencias y aumentar la inmersión. A esto le agregamos las colisiones para limitar el paseo de las personas en el interior y que puedan detenerse a observar.
+3. Que debo incluir si crece: incluir manejo con VR y generacion de un modelo en AR. Incorporar audios de personas que trabajaron en el mercado. Animacion del agua, aves, vehiculos, arboles.
+4. Financiamiento: postulacion a fondos del patrimonio cultural del ministerio de las culturas y las artes. Municipalidad local. Juntas de locatarios.
